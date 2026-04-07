@@ -7,8 +7,7 @@ const App = (() => {
 
   // ─── API Helper ────────────────────────────────────────────────────────
   async function api(url, options = {}) {
-    const fullUrl = url.startsWith('http') ? url : `http://localhost:4000${url}`;
-    const res = await fetch(fullUrl, {
+    const res = await fetch(url, {
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       ...options

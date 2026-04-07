@@ -4,9 +4,7 @@
   "description": "Student Learning Pattern Consistency Tool",
   "scripts": {
     "install-all": "npm install --prefix Backend && npm install --prefix Frontend",
-    "start": "npx concurrently \"npm start --prefix Backend\" \"npm start --prefix Frontend\""
+    "start": "node Backend/server.js"
   },
-  "dependencies": {
-    "concurrently": "^8.2.2"
-  }
+  "dependencies": {}
 }

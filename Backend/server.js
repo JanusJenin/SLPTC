@@ -14,7 +14,7 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 
 app.use(cors({
-  origin: 'http://localhost:5000',
+  origin: true,
   credentials: true
 }));
 
@@ -31,9 +31,17 @@ app.use(session({
   cookie: { maxAge: 24 * 60 * 60 * 1000 } // 24 hours
 }));
 
+const path = require('path');
+
 // API routes
 app.use('/api', authRoutes);
 app.use('/api', apiRoutes);
+
+// Serve Frontend
+app.use(express.static(path.join(__dirname, '../Frontend')));
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../Frontend/index.html'));
+});
 
 app.listen(PORT, () => {
   console.log(`\n  🎓 SLPCT Server running at http://localhost:${PORT}\n`);
