@@ -1,0 +1,12 @@
+{
+  "name": "slptc-root",
+  "version": "1.0.0",
+  "description": "Student Learning Pattern Consistency Tool",
+  "scripts": {
+    "install-all": "npm install --prefix Backend && npm install --prefix Frontend",
+    "start": "npx concurrently \"npm start --prefix Backend\" \"npm start --prefix Frontend\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

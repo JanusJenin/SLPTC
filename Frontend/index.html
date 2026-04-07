@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SLPCT — AI-powered Educational Management System with learning analytics for students, teachers, and administrators">
+  <title>SLPCT — Student Learning Pattern Consistency Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar" class="sidebar hidden"></aside>
+    <main id="main-content" class="main-content">
+      <div id="page-container" class="page-container"></div>
+    </main>
+  </div>
+
+  <!-- Core -->
+  <script src="/js/app.js"></script>
+  <script src="/js/login.js"></script>
+
+  <!-- Student Modules -->
+  <script src="/js/student-dash.js"></script>
+  <script src="/js/student-quizzes.js"></script>
+  <script src="/js/student-materials.js"></script>
+  <script src="/js/student-assignments.js"></script>
+
+  <!-- Teacher Modules -->
+  <script src="/js/teacher-dash.js"></script>
+  <script src="/js/teacher-messages.js"></script>
+
+  <!-- Admin Modules -->
+  <script src="/js/admin-dash.js"></script>
+  <script src="/js/admin-staff.js"></script>
+
+  <!-- Shared -->
+  <script src="/js/reports.js"></script>
+</body>
+</html>
