@@ -1,24 +1,107 @@
-# SLPCT - Student Learning Pattern Consistency Tool
+# 📊 Student Learning Pattern Consistency Tool (SLPCT)
 
-This is a full-stack educational analytics platform that detects student persistence and engagement using pure machine learning logic over dynamic statistics.
+A full-stack web application that tracks student learning behavior, visualizes analytical trends, and generates premium PDF reports. The platform provides three dedicated dashboards for **Students, Teachers, and Administrators**.
 
-## How to Run This Application
+---
 
-1. **Prerequisites**: Make sure you have [Node.js](https://nodejs.org/) installed on your computer.
-2. **Install**: Open a terminal in this folder and install dependencies by running:
-   ```bash
-   npm run install-all
-   npm install
-   ```
-3. **Database (Crucial!)**: 
-   * Navigate to the `Backend/` folder.
-   * Rename the `.env.example` file (if provided) to `.env` or create a new `.env` file.
-   * Inside the `.env` file, add your MongoDB connection string like this:
-     `MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/`
-4. **Boot**: From the root folder of this project, simply type:
-   ```bash
-   npm start
-   ```
-   *This command will launch both the backend node server (Port 4000) and the frontend UI (Port 5000) simultaneously!*
+## ✨ Features
 
-5. Go to your browser and open **http://localhost:5000** to start using the app!
+- **Floating Layout UI** — Glassmorphism-style dashboard floating over a dynamic background image
+- **Decoupled Architecture** — Clean separation of concerns between Frontend logic and Backend API
+- **Role-based Dashboards** — Unique widgets and data views per role (Student / Teacher / Admin)
+- **Interactive Charts (Chart.js)** — Line graphs, bar charts, and donut charts for performance analytics
+- **PDF Report Generation** — On-the-fly stylized PDF exports via jsPDF + AutoTable
+- **Automated Machine Learning** — Calculates Student Consistency, Trend direction, and Anomaly algorithms dynamically 
+- **Cloud Database Integration** — Asynchronous connection to MongoDB Atlas cluster for permanent storage
+- **One-Command Boot** — Launches both ports (4000/5000) simultaneously via `concurrently` package
+
+---
+
+## 📁 Project Structure
+
+```text
+SLPTC/
+├── package.json         # Root config (concurrently integration)
+├── Frontend/
+│   ├── index.html       # Main SPA Layout
+│   ├── css/             # Global design system & modules
+│   └── js/              # API client side logic and routing
+└── Backend/
+    ├── server.js        # Express server entry point
+    ├── seed.js          # MongoDB seeder script
+    ├── models/          # Mongoose database schemas
+    ├── ml/
+    │   └── analyzer.js  # Machine Learning algorithms
+    └── routes/
+        ├── auth.js      # Login and Registration routes
+        └── api.js       # Data retrieval API endpoints
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v14 or higher)
+- npm (Node Package Manager)
+- A [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) Account (or local MongoDB)
+
+### Installation
+
+**1. Clone the repository**
+```bash
+git clone https://github.com/JanusJenin/SLPTC.git
+cd SLPTC
+```
+
+**2. Install all dependencies**
+```bash
+npm run install-all
+```
+
+**3. Set up the Database Connection**
+- Navigate to the `Backend/` folder.
+- Create a `.env` file.
+- Inside the `.env` file, add your MongoDB connection string like this:
+```env
+MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/
+```
+
+### Running the Application
+
+From the root folder, launch the entire application with one command:
+```bash
+npm start
+```
+The application will be running and available at: **http://localhost:5000**
+
+---
+
+## 🔑 Default Login Accounts
+
+*(If you seeded the database directly from the mock data, these accounts are available!)*
+
+| Role | Username | Password |
+| :--- | :--- | :--- |
+| Student | `student1` | `stu123` |
+| Teacher | `teacher1` | `teach123` |
+| Admin | `admin` | `admin123` |
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | HTML5, Vanilla JS, CSS3 Variables |
+| **Charts** | Chart.js 3.9 |
+| **PDF Export** | jsPDF + AutoTable |
+| **Backend** | Node.js + Express |
+| **Database** | MongoDB + Mongoose |
+| **File Upload** | Multer |
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](https://opensource.org/licenses/MIT).
